@@ -1,40 +1,130 @@
 # Flight Management System
 
-A web-based Flight Management System developed using Python and Django.
+A web-based Flight Management and Reservation System developed using **Python, Django 5.2, and SQLite**. The application allows users to explore available flights, select seats, complete a demo payment process, and manage their bookings.
 
 ## Features
-- View available flights
-- Check flight details and seat availability
-- Book flight seats
-- Demo payment processing
-- User registration and login
-- View booking history
-- Admin management
+
+- **Flight Listing:** View available flights with departure, arrival, and ticket pricing details.
+- **Flight Details:** Check flight information and available seats.
+- **Seat Reservation:** Select the number of seats and calculate the total booking amount.
+- **Demo Payment:** Complete a simulated payment and generate a booking reference.
+- **User Authentication:** User registration, login, and logout.
+- **My Bookings:** View personal booking history.
+- **Seat Management:** Automatically update available seats after successful booking.
+- **Admin Dashboard:** Manage flights and bookings through Django Admin.
 
 ## Technologies Used
-- Python
-- Django 5.2
-- SQLite
-- HTML
-- CSS
 
-## How to Run
+- **Backend:** Python, Django 5.2
+- **Frontend:** HTML, CSS, Bootstrap 5
+- **Database:** SQLite
+- **Authentication:** Django Authentication System
+- **Testing:** Django Test Framework
 
-1. Clone the repository.
-2. Install Django:
+## Booking Workflow
 
-   `pip install django`
+1. Browse available flights.
+2. Select a flight and enter the required number of seats.
+3. Review the calculated ticket price.
+4. Proceed to the demo payment page.
+5. Confirm the booking.
+6. Receive a unique payment reference.
+7. View the reservation under My Bookings.
 
-3. Navigate to the folder containing `manage.py`.
-4. Run migrations:
+## Database Models
 
-   `python manage.py migrate`
+**Flight**
+- Flight number
+- Origin and destination
+- Departure and arrival times
+- Total seats
+- Available seats
+- Ticket price
 
-5. Start the server:
+**Booking**
+- User
+- Flight
+- Number of seats
+- Total amount
+- Payment status
+- Payment reference
+- Booking timestamp
 
-   `python manage.py runserver`
+## Installation and Setup
 
-6. Open `http://127.0.0.1:8000/` in your browser.
+1. Clone the repository:
 
-## Note
-This project uses a demo payment system and does not process real payments.
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd flight_management/flight_mgmt
+   ```
+
+3. Install Django:
+
+   ```bash
+   pip install "Django>=5.2,<5.3"
+   ```
+
+4. Apply database migrations:
+
+   ```bash
+   python manage.py migrate
+   ```
+
+5. Start the development server:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+6. Open the application:
+
+   `http://127.0.0.1:8000/`
+
+## Admin Panel
+
+Access Django Admin at:
+
+`http://127.0.0.1:8000/admin/`
+
+Create an administrator account using:
+
+```bash
+python manage.py createsuperuser
+```
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+python manage.py test
+```
+
+The tests cover user registration, authentication, booking validation, payment processing, seat availability, and booking history.
+
+## Current Limitations
+
+- Payment processing is simulated; no real payment gateway is integrated.
+- Flight cancellation and refunds are not implemented.
+- Email notifications are not available.
+- Flight date-based availability search is not implemented.
+- Production deployment and security configurations require further work.
+
+## Future Improvements
+
+- Integrate a real payment gateway.
+- Implement flight search and filtering.
+- Add booking cancellation and refund functionality.
+- Introduce email booking confirmations.
+- Implement date-based flight availability.
+- Configure production deployment.
+
+---
+
+**Note:** This project is developed for learning and demonstration purposes. The payment functionality is a demo and does not process real transactions.
