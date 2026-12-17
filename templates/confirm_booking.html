@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-success" role="status">
+    <h1 class="h4">Booking confirmed</h1>
+    <p class="mb-0">Your demo payment is complete. No real charge was made.</p>
+</div>
+<div class="card mb-3">
+    <div class="card-header">Booking and payment details</div>
+    <div class="card-body">
+        <p><strong>Booking reference:</strong> {{ booking.payment_reference }}</p>
+        <p><strong>Flight:</strong> {{ booking.flight.flight_number }} — {{ booking.flight.origin }} → {{ booking.flight.destination }}</p>
+        <p><strong>Departure:</strong> {{ booking.flight.departure_time|date:"M d, Y H:i" }}</p>
+        <p><strong>Seats:</strong> {{ booking.seats_booked }}</p>
+        <p><strong>Amount:</strong> ₹{{ booking.total_amount }}</p>
+        <p><strong>Payment status:</strong> {{ booking.get_payment_status_display }}</p>
+        <p class="mb-0"><strong>Booked on:</strong> {{ booking.booking_time|date:"M d, Y H:i" }}</p>
+    </div>
+</div>
+<a href="{% url 'my_bookings' %}" class="btn btn-primary">View My Bookings</a>
+<a href="{% url 'home' %}" class="btn btn-outline-secondary">Browse flights</a>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="h2">Review and pay</h1>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Flight {{ flight.flight_number }}: {{ flight.origin }} → {{ flight.destination }}</h2>
+                <p class="mb-1">Departure: {{ flight.departure_time|date:"M d, Y H:i" }}</p>
+                <p class="mb-1">Seats: {{ seats }}</p>
+                <p class="mb-1">Price per seat: ₹{{ flight.price }}</p>
+                <hr>
+                <p class="h4">Total: ₹{{ total_amount }}</p>
+                <div class="alert alert-info mb-4">
+                    Demo checkout only. No real payment will be taken and no card details are requested.
+                </div>
+                <form method="post" action="{% url 'pay_for_flight' flight.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="seats" value="{{ seats }}">
+                    <button type="submit" class="btn btn-success w-100">Confirm demo payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
